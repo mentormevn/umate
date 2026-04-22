@@ -1,0 +1,65 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background scale */
+  --bg0: #080B12;
+  --bg1: #0E1320;
+  --bg2: #141C2E;
+  --bg3: #1B2540;
+  --bg4: #222E4A;
+
+  /* Borders */
+  --border: rgba(255,255,255,0.05);
+  --border2: rgba(255,255,255,0.08);
+  --border3: rgba(255,255,255,0.12);
+
+  /* Text */
+  --txt0: #F0F4FF;
+  --txt1: #A8B4CC;
+  --txt2: #637080;
+  --txt3: #3A4558;
+
+  /* Brand colors */
+  --mint: #21E6C1;
+  --mint2: #17B89A;
+  --mint3: #0E7A67;
+  --mint-glow: rgba(33, 230, 193, 0.12);
+
+  --orange: #FF6B35;
+  --orange2: #CC4F1F;
+  --orange-glow: rgba(255, 107, 53, 0.12);
+
+  --purple: #8B7CF6;
+  --purple-glow: rgba(139, 124, 246, 0.12);
+
+  --yellow: #F5C842;
+  --yellow-glow: rgba(245, 200, 66, 0.12);
+
+  --red: #EF4444;
+  --red-glow: rgba(239, 68, 68, 0.10);
+
+  --green: #22C55E;
+  --green-glow: rgba(34, 197, 94, 0.10);
+
+  --blue: #3B82F6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans), 'DM Sans', sans-serif;
+  background: var(--bg0);
+  color: var(--txt0);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }

@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Umate — Cùng nhau tập trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg0:#080B12;--bg1:#0E1320;--bg2:#141C2E;--bg3:#1B2540;--bg4:#222E4A;
+  --border:#ffffff0d;--border2:#ffffff14;--border3:#ffffff1f;
+  --txt0:#F0F4FF;--txt1:#A8B4CC;--txt2:#637080;--txt3:#3A4558;
+  --mint:#21E6C1;--mint2:#17B89A;--mint3:#0E7A67;--mint-glow:rgba(33,230,193,0.15);
+  --orange:#FF6B35;--orange2:#CC4F1F;--orange-glow:rgba(255,107,53,0.15);
+  --purple:#8B7CF6;--purple-glow:rgba(139,124,246,0.15);
+  --yellow:#F5C842;--yellow-glow:rgba(245,200,66,0.15);
+  --red:#EF4444;--red-glow:rgba(239,68,68,0.12);
+  --green:#22C55E;--green-glow:rgba(34,197,94,0.12);
+  --blue:#3B82F6;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  --r4:4px;--r6:6px;--r8:8px;--r12:12px;--r16:16px;--r20:20px;--r-full:9999px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.4);
+  --shadow:0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg:0 8px 32px rgba(0,0,0,0.6);
+}
+html{font-family:var(--font);background:var(--bg0);color:var(--txt0);font-size:14px;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+button{font-family:var(--font);cursor:pointer;border:none;outline:none}
+input,textarea,select{font-family:var(--font);outline:none}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
+
+/* ─── LAYOUT ─── */
+#app{display:flex;height:100vh;overflow:hidden}
+#sidebar{width:220px;min-width:220px;background:var(--bg1);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:width .25s ease}
+#content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+
+/* ─── SIDEBAR ─── */
+.sb-top{padding:20px 16px 16px;border-bottom:1px solid var(--border)}
+.sb-logo{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.sb-logo-mark{width:32px;height:32px;background:var(--mint);border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--bg0)}
+.sb-logo-text{font-size:18px;font-weight:600;letter-spacing:-.3px}
+.sb-profile{display:flex;align-items:center;gap:10px}
+.sb-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;flex-shrink:0;position:relative}
+.avatar-ring{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--mint);opacity:.6}
+.sb-user-info{flex:1;min-width:0}
+.sb-user-name{font-size:13px;font-weight:500;color:var(--txt0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-user-level{font-size:11px;color:var(--mint);margin-top:1px}
+.xp-track{height:2px;background:var(--bg4);border-radius:1px;margin-top:6px}
+.xp-fill{height:100%;border-radius:1px;background:linear-gradient(90deg,var(--mint),var(--purple));transition:width .6s ease}
+
+.sb-nav{padding:12px 8px;flex:1;overflow-y:auto}
+.nav-section-label{font-size:10px;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase;padding:8px 8px 4px;margin-top:4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r8);cursor:pointer;color:var(--txt2);font-size:13px;font-weight:400;transition:all .15s;margin-bottom:1px;position:relative}
+.nav-item:hover{background:var(--bg2);color:var(--txt1)}
+.nav-item.active{background:var(--mint-glow);color:var(--mint);font-weight:500}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--mint);border-radius:0 2px 2px 0}
+.nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{margin-left:auto;background:var(--orange);color:#fff;font-size:9px;font-weight:600;padding:1px 5px;border-radius:var(--r-full)}
+
+.sb-bottom{padding:12px 8px;border-top:1px solid var(--border)}
+.online-section{padding:0 8px;margin-bottom:4px}
+.online-label{font-size:10px;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.friend-row{display:flex;align-items:center;gap:8px;padding:5px 2px;cursor:pointer;border-radius:var(--r6);transition:background .15s}
+.friend-row:hover{background:var(--bg2)}
+.friend-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;flex-shrink:0}
+.friend-info{flex:1;min-width:0}
+.friend-name{font-size:11px;font-weight:500;color:var(--txt1)}
+.friend-action{font-size:10px;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.online-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;box-shadow:0 0 6px var(--green)}
+
+/* ─── PAGES ─── */
+.page{display:none;flex:1;overflow-y:auto;padding:28px 32px}
+.page.active{display:block}
+
+/* ─── DASHBOARD ─── */
+.page-header{margin-bottom:28px}
+.page-greeting{font-size:24px;font-weight:600;letter-spacing:-.4px;line-height:1.2}
+.page-greeting .accent{color:var(--mint)}
+.page-sub{font-size:13px;color:var(--txt2);margin-top:4px}
+.section-title{font-size:11px;color:var(--txt2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r12);padding:16px;transition:border-color .2s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stat-icon{width:32px;height:32px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:15px}
+.stat-trend{font-size:11px;font-weight:500}
+.stat-trend.up{color:var(--green)}
+.stat-trend.down{color:var(--red)}
+.stat-val{font-size:26px;font-weight:600;letter-spacing:-.5px;line-height:1}
+.stat-label{font-size:12px;color:var(--txt2);margin-top:4px}
+
+.dash-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+.dash-main{}
+.dash-side{}
+
+.quick-start{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:20px;margin-bottom:20px}
+.quick-start-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.quick-label{font-size:13px;font-weight:500;flex:1}
+.mode-chips{display:flex;gap:6px}
+.mode-chip{padding:4px 10px;border-radius:var(--r-full);font-size:11px;border:1px solid var(--border2);color:var(--txt2);cursor:pointer;transition:all .15s}
+.mode-chip.active{border-color:var(--mint);color:var(--mint);background:var(--mint-glow)}
+.subject-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.subj-chip{padding:5px 12px;border-radius:var(--r-full);font-size:12px;border:1px solid var(--border2);color:var(--txt2);cursor:pointer;transition:all .15s}
+.subj-chip:hover{border-color:var(--border3);color:var(--txt1)}
+.subj-chip.sel{border-color:var(--mint3);color:var(--mint);background:var(--mint-glow)}
+.todo-list{margin-bottom:14px}
+.todo-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.todo-item:last-child{border-bottom:none}
+.todo-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.todo-check.done{background:var(--mint3);border-color:var(--mint3)}
+.todo-text{font-size:12px;color:var(--txt1);flex:1}
+.todo-text.done{text-decoration:line-through;color:var(--txt3)}
+.todo-time{font-size:11px;color:var(--txt2)}
+.start-focus-btn{width:100%;padding:12px;border-radius:var(--r10,10px);background:var(--orange);color:#fff;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;position:relative;overflow:hidden}
+.start-focus-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);pointer-events:none}
+.start-focus-btn:hover{background:var(--orange2);transform:translateY(-1px);box-shadow:0 4px 20px var(--orange-glow)}
+.start-focus-btn:active{transform:translateY(0)}
+
+.rooms-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:20px}
+.rooms-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.room-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r10,10px);cursor:pointer;transition:all .15s}
+.room-item:hover{border-color:var(--border2);background:var(--bg4)}
+.room-emoji{width:36px;height:36px;border-radius:var(--r8);background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.room-info{flex:1;min-width:0}
+.room-name{font-size:13px;font-weight:500;color:var(--txt0)}
+.room-meta{font-size:11px;color:var(--txt2);margin-top:2px}
+.room-join{padding:5px 12px;border-radius:var(--r-full);background:var(--mint-glow);color:var(--mint);font-size:11px;font-weight:500;border:1px solid var(--mint3);transition:all .15s}
+.room-join:hover{background:var(--mint3);color:var(--bg0)}
+
+/* SIDE PANELS */
+.leaderboard-mini{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px;margin-bottom:16px}
+.lb-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.lb-item{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:var(--r8);transition:background .15s}
+.lb-item:hover{background:var(--bg3)}
+.lb-item.me{background:var(--mint-glow);border:1px solid var(--mint3)}
+.lb-rank{width:20px;font-size:12px;font-weight:600;color:var(--txt2);text-align:center;flex-shrink:0}
+.lb-rank.top{color:var(--yellow)}
+.lb-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;flex-shrink:0}
+.lb-name{flex:1;font-size:12px;color:var(--txt1)}
+.lb-xp{font-size:11px;font-weight:600;color:var(--txt2)}
+.lb-item.me .lb-name,.lb-item.me .lb-xp{color:var(--mint)}
+
+.streak-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px;margin-bottom:16px}
+.streak-days{display:flex;gap:6px;margin-top:8px}
+.streak-day{flex:1;height:28px;border-radius:var(--r4);background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--txt3);font-weight:500;transition:all .2s}
+.streak-day.done{background:var(--mint3);color:var(--bg0)}
+.streak-day.today{background:var(--mint);color:var(--bg0);box-shadow:0 0 10px var(--mint-glow)}
+
+.activity-feed{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px}
+.feed-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.feed-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.feed-item:last-child{border-bottom:none}
+.feed-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#fff;flex-shrink:0;margin-top:1px}
+.feed-text{flex:1;font-size:11px;color:var(--txt2);line-height:1.5}
+.feed-text strong{color:var(--txt1);font-weight:500}
+.feed-time{font-size:10px;color:var(--txt3)}
+
+/* ─── FOCUS SESSION ─── */
+#page-focus{padding:0;background:var(--bg0);position:relative;overflow:hidden}
+#page-focus.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.focus-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.focus-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite}
+.focus-orb.a{width:400px;height:400px;background:rgba(33,230,193,.06);top:-10%;left:-10%}
+.focus-orb.b{width:300px;height:300px;background:rgba(139,124,246,.05);bottom:10%;right:5%;animation-delay:-3s}
+.focus-orb.c{width:200px;height:200px;background:rgba(255,107,53,.04);top:40%;left:40%;animation-delay:-5s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.focus-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:480px;width:100%;padding:32px}
+.focus-breadcrumb{font-size:11px;color:var(--txt2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.focus-title{font-size:18px;font-weight:500;color:var(--txt1);margin-bottom:40px;text-align:center}
+.timer-wrap{position:relative;width:220px;height:220px;margin-bottom:36px}
+.timer-svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:var(--bg3);stroke-width:5}
+.timer-prog{fill:none;stroke:var(--mint);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 8px rgba(33,230,193,.4))}
+.timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-digits{font-size:52px;font-weight:300;letter-spacing:-2px;color:var(--txt0);font-variant-numeric:tabular-nums}
+.timer-phase-label{font-size:11px;color:var(--txt2);letter-spacing:.06em;margin-top:2px}
+.timer-pct{font-size:11px;color:var(--mint);margin-top:2px}
+
+.focus-controls{display:flex;gap:10px;margin-bottom:28px}
+.fc-btn{padding:9px 22px;border-radius:var(--r-full);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--bg2);color:var(--txt1);transition:all .15s}
+.fc-btn:hover{background:var(--bg3);color:var(--txt0)}
+.fc-btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.fc-btn.primary:hover{background:var(--orange2)}
+.fc-btn.danger{border-color:rgba(239,68,68,.3);color:var(--red)}
+.fc-btn.danger:hover{background:var(--red-glow)}
+
+.distract-banner{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:var(--r8);padding:8px 16px;font-size:12px;color:var(--red);display:none;margin-bottom:16px;text-align:center}
+.distract-banner.show{display:block;animation:pulse .5s ease-in-out}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+.focus-peers{display:flex;gap:16px;align-items:center}
+.peer-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt2)}
+.peer-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;color:#fff;border:1.5px solid var(--bg2)}
+.peer-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ─── COMPLETE ─── */
+#complete-overlay{position:fixed;inset:0;background:rgba(8,11,18,.95);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+#complete-overlay.show{display:flex;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.complete-box{max-width:440px;width:100%;padding:40px;text-align:center}
+.complete-check{width:72px;height:72px;border-radius:50%;background:var(--mint-glow);border:2px solid var(--mint);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px}
+.complete-h{font-size:28px;font-weight:600;letter-spacing:-.5px;margin-bottom:6px}
+.complete-sub{font-size:14px;color:var(--txt2);margin-bottom:32px}
+.xp-display{font-size:48px;font-weight:600;color:var(--yellow);letter-spacing:-1px;margin-bottom:4px}
+.xp-label{font-size:12px;color:var(--txt2);margin-bottom:28px}
+.complete-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;background:var(--bg2);border-radius:var(--r12);padding:16px;border:1px solid var(--border)}
+.cs-val{font-size:20px;font-weight:600;color:var(--txt0)}
+.cs-label{font-size:11px;color:var(--txt2);margin-top:2px}
+.complete-actions{display:flex;gap:10px;justify-content:center}
+.ca-btn{padding:10px 24px;border-radius:var(--r-full);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.ca-btn.primary{background:var(--mint);color:var(--bg0);border:none}
+.ca-btn.primary:hover{background:var(--mint2)}
+.ca-btn.sec{background:transparent;border:1px solid var(--border2);color:var(--txt1)}
+.ca-btn.sec:hover{background:var(--bg2)}
+
+/* ─── LEADERBOARD PAGE ─── */
+.lb-page-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.lb-tabs{display:flex;gap:4px;background:var(--bg2);border-radius:var(--r8);padding:3px;border:1px solid var(--border)}
+.lb-tab{padding:6px 16px;border-radius:var(--r6);font-size:12px;cursor:pointer;color:var(--txt2);transition:all .15s}
+.lb-tab.active{background:var(--bg3);color:var(--txt0);font-weight:500}
+.lb-main-grid{display:grid;grid-template-columns:1fr 280px;gap:20px}
+.lb-table{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);overflow:hidden}
+.lb-table-header{display:grid;grid-template-columns:44px 1fr 80px 80px 60px;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);font-size:10px;color:var(--txt3);letter-spacing:.07em;text-transform:uppercase}
+.lb-row{display:grid;grid-template-columns:44px 1fr 80px 80px 60px;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);align-items:center;cursor:pointer;transition:background .15s}
+.lb-row:last-child{border-bottom:none}
+.lb-row:hover{background:var(--bg3)}
+.lb-row.me-row{background:var(--mint-glow)}
+.lb-rank-badge{width:28px;height:28px;border-radius:var(--r6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--bg3)}
+.lb-rank-badge.gold{background:rgba(245,200,66,.15);color:var(--yellow)}
+.lb-rank-badge.silver{background:rgba(168,168,168,.1);color:#A8A8A8}
+.lb-rank-badge.bronze{background:rgba(205,127,50,.1);color:#CD7F32}
+.lb-user{display:flex;align-items:center;gap:10px}
+.lb-user-av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+.lb-user-name{font-size:13px;font-weight:500;color:var(--txt0)}
+.lb-user-level{font-size:11px;color:var(--txt2)}
+.lb-cell{font-size:12px;color:var(--txt1)}
+.lb-cell.xp{font-weight:600;color:var(--yellow)}
+.lb-cell.time{color:var(--mint)}
+.lb-cell.streak{display:flex;align-items:center;gap:3px;color:var(--orange)}
+
+.lb-side-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px;margin-bottom:16px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:8px;height:100px}
+.podium-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.podium-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+.podium-av.first{width:44px;height:44px;border:2px solid var(--yellow);font-size:14px}
+.podium-block{border-radius:var(--r4) var(--r4) 0 0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff;width:56px}
+.podium-block.p1{height:72px;background:linear-gradient(to top,rgba(245,200,66,.3),rgba(245,200,66,.15));border:1px solid rgba(245,200,66,.3);color:var(--yellow)}
+.podium-block.p2{height:52px;background:var(--bg3);border:1px solid var(--border2);width:48px}
+.podium-block.p3{height:40px;background:var(--bg3);border:1px solid var(--border);width:48px}
+
+/* ─── PLANNER ─── */
+.planner-grid{display:grid;grid-template-columns:280px 1fr;gap:20px}
+.plan-sidebar{}
+.plan-calendar{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px;margin-bottom:16px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-nav{width:24px;height:24px;border-radius:var(--r4);background:var(--bg3);border:1px solid var(--border);color:var(--txt2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px}
+.cal-nav:hover{background:var(--bg4);color:var(--txt0)}
+.cal-month{font-size:13px;font-weight:500}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day-label{font-size:9px;color:var(--txt3);text-align:center;padding:2px;letter-spacing:.04em}
+.cal-day{aspect-ratio:1;border-radius:var(--r4);display:flex;align-items:center;justify-content:center;font-size:11px;cursor:pointer;transition:all .15s;color:var(--txt2)}
+.cal-day:hover{background:var(--bg3);color:var(--txt0)}
+.cal-day.has-event::after{content:'';width:3px;height:3px;background:var(--mint);border-radius:50%;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+.cal-day{position:relative}
+.cal-day.today{background:var(--mint-glow);color:var(--mint);font-weight:600}
+.cal-day.selected{background:var(--mint);color:var(--bg0);font-weight:600}
+.cal-day.other-month{color:var(--txt3)}
+
+.goals-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px}
+.add-goal-input{display:flex;gap:8px;margin-bottom:12px}
+.add-goal-input input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r8);padding:7px 10px;color:var(--txt0);font-size:12px}
+.add-goal-input input:focus{border-color:var(--border2)}
+.add-goal-input input::placeholder{color:var(--txt3)}
+.add-goal-btn{padding:7px 12px;border-radius:var(--r8);background:var(--mint3);color:var(--mint);font-size:12px;font-weight:500;border:1px solid var(--mint3);cursor:pointer;transition:all .15s}
+.add-goal-btn:hover{background:var(--mint);color:var(--bg0)}
+.goal-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)}
+.goal-item:last-child{border-bottom:none}
+.goal-cb{width:16px;height:16px;border-radius:var(--r4);border:1.5px solid var(--border3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;flex-shrink:0}
+.goal-cb.done{background:var(--mint3);border-color:var(--mint3)}
+.goal-text{flex:1;font-size:12px;color:var(--txt1)}
+.goal-text.done{text-decoration:line-through;color:var(--txt3)}
+.goal-del{color:var(--txt3);cursor:pointer;font-size:14px;padding:2px 4px;border-radius:var(--r4);transition:all .15s}
+.goal-del:hover{color:var(--red);background:var(--red-glow)}
+
+.plan-main{}
+.plan-timeline{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:20px}
+.timeline-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.timeline-date{font-size:15px;font-weight:600}
+.add-session-btn{padding:6px 14px;border-radius:var(--r-full);background:var(--bg3);border:1px solid var(--border2);color:var(--txt1);font-size:12px;cursor:pointer;transition:all .15s}
+.add-session-btn:hover{background:var(--bg4);color:var(--txt0)}
+.timeline-slots{display:flex;flex-direction:column;gap:0}
+.time-slot{display:grid;grid-template-columns:52px 1fr;gap:0;min-height:48px}
+.time-label{font-size:11px;color:var(--txt3);padding-top:6px;text-align:right;padding-right:12px}
+.time-content{border-left:1px solid var(--border);padding:4px 0 4px 16px;position:relative}
+.time-content::before{content:'';position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2)}
+.session-block{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r8);padding:8px 12px;margin-bottom:6px;cursor:pointer;transition:all .15s;border-left:3px solid var(--mint3)}
+.session-block:hover{border-color:var(--border3);background:var(--bg4)}
+.session-block.orange{border-left-color:var(--orange)}
+.session-block.purple{border-left-color:var(--purple)}
+.sb-name{font-size:12px;font-weight:500;color:var(--txt0)}
+.sb-meta{font-size:11px;color:var(--txt2);margin-top:2px}
+
+/* ─── PROFILE ─── */
+.profile-hero{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:24px;margin-bottom:20px;position:relative;overflow:hidden}
+.profile-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:80px;background:linear-gradient(135deg,var(--mint-glow),var(--purple-glow));opacity:.6}
+.profile-avatar-wrap{position:relative;z-index:1;display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+.profile-av{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#fff;border:3px solid var(--bg2);box-shadow:0 0 0 3px var(--mint)}
+.profile-basic{flex:1}
+.profile-name{font-size:20px;font-weight:600;letter-spacing:-.3px}
+.profile-handle{font-size:13px;color:var(--txt2)}
+.profile-bio{font-size:13px;color:var(--txt2);line-height:1.6;margin-bottom:16px}
+.profile-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.profile-stat{text-align:center;background:var(--bg3);border-radius:var(--r10,10px);padding:12px;border:1px solid var(--border)}
+.ps-val{font-size:20px;font-weight:600;color:var(--txt0)}
+.ps-label{font-size:11px;color:var(--txt2);margin-top:2px}
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.heatmap-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px;grid-column:1/-1}
+.heatmap{display:flex;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heatmap-week{display:flex;flex-direction:column;gap:3px}
+.heatmap-cell{width:12px;height:12px;border-radius:2px;background:var(--bg4);transition:all .2s;cursor:pointer}
+.heatmap-cell:hover{transform:scale(1.3)}
+.heatmap-cell.l1{background:var(--mint3);opacity:.4}
+.heatmap-cell.l2{background:var(--mint3);opacity:.65}
+.heatmap-cell.l3{background:var(--mint3)}
+.heatmap-cell.l4{background:var(--mint);box-shadow:0 0 6px var(--mint-glow)}
+
+.badges-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px}
+.badges-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px;border-radius:var(--r8);background:var(--bg3);border:1px solid var(--border);cursor:pointer;transition:all .15s}
+.badge-item:hover{border-color:var(--border2)}
+.badge-item.locked{opacity:.35}
+.badge-emoji{font-size:24px}
+.badge-name{font-size:10px;color:var(--txt2);text-align:center}
+.badge-item.earned{border-color:var(--mint3);background:var(--mint-glow)}
+.badge-item.earned .badge-name{color:var(--mint)}
+
+.settings-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:none}
+.setting-label{font-size:13px;color:var(--txt1)}
+.setting-desc{font-size:11px;color:var(--txt2);margin-top:1px}
+.toggle{width:36px;height:20px;background:var(--bg4);border-radius:var(--r-full);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--mint)}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .2s;box-shadow:var(--shadow-sm)}
+.toggle.on::after{transform:translateX(16px)}
+
+/* ─── TOP BAR ─── */
+#topbar{height:52px;background:var(--bg1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px 0 20px;gap:12px;flex-shrink:0}
+.topbar-title{font-size:14px;font-weight:500;color:var(--txt0);flex:1}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.topbar-btn{width:32px;height:32px;border-radius:var(--r8);background:transparent;border:1px solid var(--border);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .15s}
+.topbar-btn:hover{background:var(--bg2);color:var(--txt0)}
+.notif-dot{position:relative}
+.notif-dot::after{content:'';position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--orange);border:1.5px solid var(--bg1)}
+.topbar-search{flex:1;max-width:280px;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r8);padding:0 10px;height:32px}
+.topbar-search input{background:transparent;border:none;color:var(--txt0);font-size:12px;flex:1}
+.topbar-search input::placeholder{color:var(--txt3)}
+.topbar-search-icon{color:var(--txt3);font-size:12px}
+
+/* ─── TOASTS ─── */
+#toast-container{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r10,10px);padding:10px 16px;font-size:12px;color:var(--txt0);display:flex;align-items:center;gap:8px;animation:slideIn .3s ease;box-shadow:var(--shadow-lg);min-width:200px}
+.toast.success{border-left:3px solid var(--mint)}
+.toast.warning{border-left:3px solid var(--yellow)}
+.toast.error{border-left:3px solid var(--red)}
+@keyframes slideIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ─── ROOMS PAGE ─── */
+.rooms-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.room-card-full{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px;cursor:pointer;transition:all .2s}
+.room-card-full:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.rcf-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rcf-icon{width:42px;height:42px;border-radius:var(--r10,10px);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.rcf-name{font-size:14px;font-weight:500;color:var(--txt0)}
+.rcf-sub{font-size:11px;color:var(--txt2)}
+.rcf-live{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+.live-text{font-size:11px;color:var(--green)}
+.rcf-avatars{display:flex;margin-bottom:12px}
+.rcf-av{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#fff;margin-left:-8px}
+.rcf-av:first-child{margin-left:0}
+.rcf-more{font-size:10px;color:var(--txt2);align-self:center;margin-left:6px}
+.rcf-join-btn{width:100%;padding:7px;border-radius:var(--r8);font-size:12px;font-weight:500;cursor:pointer;border:none;transition:all .15s}
+.rcf-join-btn.mint{background:var(--mint-glow);color:var(--mint);border:1px solid var(--mint3)}
+.rcf-join-btn.mint:hover{background:var(--mint3);color:var(--bg0)}
+
+/* ─── MISC ─── */
+.empty-state{text-align:center;padding:40px 20px;color:var(--txt2);font-size:13px}
+.empty-state .empty-icon{font-size:32px;margin-bottom:8px}
+.card-title-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:500;color:var(--txt0)}
+.card-link{font-size:11px;color:var(--mint);cursor:pointer}
+.card-link:hover{text-decoration:underline}
+.progress-bar{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--purple));transition:width .6s ease}
+.tag{display:inline-block;padding:2px 8px;border-radius:var(--r-full);font-size:10px;font-weight:500}
+.tag.mint{background:var(--mint-glow);color:var(--mint)}
+.tag.orange{background:var(--orange-glow);color:var(--orange)}
+.tag.purple{background:var(--purple-glow);color:var(--purple)}
+</style>
+</head>
+<body>
+
+<!-- ─── TOAST CONTAINER ─── -->
+<div id="toast-container"></div>
+
+<!-- ─── COMPLETE OVERLAY ─── -->
+<div id="complete-overlay">
+  <div class="complete-box">
+    <div class="complete-check">✓</div>
+    <div class="complete-h">Phiên học hoàn thành!</div>
+    <div class="complete-sub">Bạn đã tập trung liên tục. Tuyệt vời! 🎉</div>
+    <div class="xp-display" id="xp-gained">+125 XP</div>
+    <div class="xp-label">Kinh nghiệm nhận được</div>
+    <div class="complete-stats">
+      <div class="c-stat"><div class="cs-val" id="cs-time">25:00</div><div class="cs-label">Thời gian thực</div></div>
+      <div class="c-stat"><div class="cs-val" id="cs-violations">0</div><div class="cs-label">Phạm quy</div></div>
+      <div class="c-stat"><div class="cs-val" id="cs-rank">#3</div><div class="cs-label">Xếp hạng</div></div>
+    </div>
+    <div class="complete-actions">
+      <button class="ca-btn primary" onclick="closeComplete()">Về Dashboard</button>
+      <button class="ca-btn sec" onclick="closeComplete(); navigate('focus')">Học tiếp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── APP ─── -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="sb-logo-mark">U</div>
+        <div class="sb-logo-text">Umate</div>
+      </div>
+      <div class="sb-profile">
+        <div class="sb-avatar" style="background:linear-gradient(135deg,#2DD4BF,#818CF8)">
+          <div class="avatar-ring"></div>
+          TA
+        </div>
+        <div class="sb-user-info">
+          <div class="sb-user-name">Trần Anh</div>
+          <div class="sb-user-level">Level 7 · Scholar</div>
+          <div class="xp-track"><div class="xp-fill" style="width:68%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-nav">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="navigate('rooms')" id="nav-rooms">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5 5 0 100 10A5 5 0 008 1zM3 8a5 5 0 1110 0 5 5 0 01-10 0z"/><path d="M8 5v3l2 1-1 1.5L6.5 9V5H8z"/></svg>
+        Phòng học
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" onclick="navigate('focus')" id="nav-focus">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.42 1.42M11.53 11.53l1.42 1.42M3.05 12.95l1.42-1.42M11.53 4.47l1.42-1.42"/></svg>
+        Focus
+      </div>
+      <div class="nav-item" onclick="navigate('leaderboard')" id="nav-leaderboard">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.5 4.5H15l-4 2.5 1.5 4.5L8 10 3.5 12.5 5 8 1 5.5h5.5z"/></svg>
+        Leaderboard
+      </div>
+      <div class="nav-item" onclick="navigate('planner')" id="nav-planner">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 1v4M11 1v4M2 7h12"/></svg>
+        Planner
+      </div>
+      <div class="nav-item" onclick="navigate('profile')" id="nav-profile">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg>
+        Hồ sơ
+      </div>
+    </div>
+
+    <div class="sb-bottom">
+      <div class="online-section">
+        <div class="online-label">Đang online (3)</div>
+        <div class="friend-row">
+          <div class="friend-av" style="background:#6366F1">NH</div>
+          <div class="friend-info">
+            <div class="friend-name">Nguyễn Hoa</div>
+            <div class="friend-action">Đang học Toán · 23ph</div>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="friend-row">
+          <div class="friend-av" style="background:#EC4899">LM</div>
+          <div class="friend-info">
+            <div class="friend-name">Lê Minh</div>
+            <div class="friend-action">Focus · 1h 12ph</div>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="friend-row">
+          <div class="friend-av" style="background:#F59E0B">PK</div>
+          <div class="friend-info">
+            <div class="friend-name">Phạm Kim</div>
+            <div class="friend-action">Ôn thi Lý</div>
+          </div>
+          <div class="online-dot"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div id="content">
+    <!-- TOP BAR -->
+    <div id="topbar">
+      <span class="topbar-title" id="topbar-title">Dashboard</span>
+      <div class="topbar-search">
+        <span class="topbar-search-icon">⌕</span>
+        <input type="text" placeholder="Tìm kiếm phòng, môn học..."/>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn notif-dot" title="Thông báo">🔔</button>
+        <button class="topbar-btn" title="Cài đặt" onclick="navigate('profile')">⚙</button>
+      </div>
+    </div>
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div class="page-greeting">Chào buổi tối, <span class="accent">Trần Anh</span> 👋</div>
+        <div class="page-sub">Bạn đã học <strong>1h 20m</strong> hôm nay. Còn 40m để đạt mục tiêu 2h!</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon" style="background:var(--mint-glow)">⏱</div>
+            <span class="stat-trend up">+12%</span>
+          </div>
+          <div class="stat-val" style="color:var(--mint)">1h 20m</div>
+          <div class="stat-label">Học hôm nay</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon" style="background:var(--yellow-glow)">🔥</div>
+            <span class="stat-trend up">+1</span>
+          </div>
+          <div class="stat-val" style="color:var(--yellow)">3 ngày</div>
+          <div class="stat-label">Streak hiện tại</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:43%;background:linear-gradient(90deg,var(--yellow),var(--orange))"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon" style="background:var(--purple-glow)">🏆</div>
+            <span class="stat-trend up">↑2</span>
+          </div>
+          <div class="stat-val" style="color:var(--purple)">#4</div>
+          <div class="stat-label">Xếp hạng nhóm</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:72%;background:linear-gradient(90deg,var(--purple),var(--blue))"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-icon" style="background:var(--orange-glow)">⚡</div>
+            <span class="stat-trend up">+250</span>
+          </div>
+          <div class="stat-val" style="color:var(--orange)">2,840</div>
+          <div class="stat-label">Tổng XP tuần</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:56%;background:linear-gradient(90deg,var(--orange),var(--yellow))"></div></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-main">
+          <div class="quick-start">
+            <div class="card-title-row">
+              <div class="card-title">Bắt đầu phiên học mới</div>
+              <div style="display:flex;gap:6px" class="mode-chips">
+                <div class="mode-chip active" onclick="selectMode(this,'25')">25m</div>
+                <div class="mode-chip" onclick="selectMode(this,'50')">50m</div>
+                <div class="mode-chip" onclick="selectMode(this,'90')">90m</div>
+              </div>
+            </div>
+
+            <div class="section-title">Chọn môn học</div>
+            <div class="subject-chips">
+              <div class="subj-chip sel" onclick="selectSubject(this)">📐 Toán</div>
+              <div class="subj-chip" onclick="selectSubject(this)">⚗️ Hóa</div>
+              <div class="subj-chip" onclick="selectSubject(this)">🔭 Lý</div>
+              <div class="subj-chip" onclick="selectSubject(this)">📖 Anh văn</div>
+              <div class="subj-chip" onclick="selectSubject(this)">💻 Lập trình</div>
+              <div class="subj-chip" onclick="selectSubject(this)">📊 Kinh tế</div>
+            </div>
+
+            <div class="section-title">Nhiệm vụ hôm nay</div>
+            <div class="todo-list" id="todo-list">
+              <div class="todo-item" onclick="toggleTodo(this)">
+                <div class="todo-check done">✓</div>
+                <span class="todo-text done">Ôn lại lý thuyết giới hạn dãy số</span>
+                <span class="todo-time">30m</span>
+              </div>
+              <div class="todo-item" onclick="toggleTodo(this)">
+                <div class="todo-check"></div>
+                <span class="todo-text">Làm bài tập Giải tích chương 3</span>
+                <span class="todo-time">45m</span>
+              </div>
+              <div class="todo-item" onclick="toggleTodo(this)">
+                <div class="todo-check"></div>
+                <span class="todo-text">Đọc tài liệu Cấu trúc dữ liệu</span>
+                <span class="todo-time">30m</span>
+              </div>
+              <div class="todo-item" onclick="toggleTodo(this)">
+                <div class="todo-check"></div>
+                <span class="todo-text">Luyện từ vựng IELTS Unit 7</span>
+                <span class="todo-time">20m</span>
+              </div>
+            </div>
+
+            <button class="start-focus-btn" onclick="navigate('focus')">▶ Bắt đầu Focus Session</button>
+          </div>
+
+          <div class="rooms-card">
+            <div class="card-title-row">
+              <div class="card-title">Phòng học đang hoạt động</div>
+              <div class="card-link" onclick="navigate('rooms')">Xem tất cả →</div>
+            </div>
+            <div class="rooms-list">
+              <div class="room-item">
+                <div class="room-emoji">📚</div>
+                <div class="room-info">
+                  <div class="room-name">Nhóm ôn thi UEB</div>
+                  <div class="room-meta">Kinh tế · 8 người · <span style="color:var(--green)">● Live</span></div>
+                </div>
+                <button class="room-join" onclick="navigate('focus')">Tham gia</button>
+              </div>
+              <div class="room-item">
+                <div class="room-emoji">💻</div>
+                <div class="room-info">
+                  <div class="room-name">Cày Lập trình</div>
+                  <div class="room-meta">CS · 5 người · <span style="color:var(--green)">● Live</span></div>
+                </div>
+                <button class="room-join" onclick="navigate('focus')">Tham gia</button>
+              </div>
+              <div class="room-item">
+                <div class="room-emoji">🧪</div>
+                <div class="room-info">
+                  <div class="room-name">Hóa hữu cơ siêu cấp</div>
+                  <div class="room-meta">Hóa · 3 người · <span style="color:var(--green)">● Live</span></div>
+                </div>
+                <button class="room-join" onclick="navigate('focus')">Tham gia</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-side">
+          <div class="leaderboard-mini">
+            <div class="card-title-row">
+              <div class="card-title">🏆 Tuần này</div>
+              <div class="card-link" onclick="navigate('leaderboard')">Toàn bộ →</div>
+            </div>
+            <div class="lb-list">
+              <div class="lb-item">
+                <div class="lb-rank top">1</div>
+                <div class="lb-av" style="background:#6366F1">NH</div>
+                <div class="lb-name">Nguyễn Hoa</div>
+                <div class="lb-xp">4,200 XP</div>
+              </div>
+              <div class="lb-item">
+                <div class="lb-rank top">2</div>
+                <div class="lb-av" style="background:#EC4899">LM</div>
+                <div class="lb-name">Lê Minh</div>
+                <div class="lb-xp">3,580 XP</div>
+              </div>
+              <div class="lb-item">
+                <div class="lb-rank top">3</div>
+                <div class="lb-av" style="background:#F59E0B">PK</div>
+                <div class="lb-name">Phạm Kim</div>
+                <div class="lb-xp">3,120 XP</div>
+              </div>
+              <div class="lb-item me">
+                <div class="lb-rank" style="color:var(--mint)">4</div>
+                <div class="lb-av" style="background:linear-gradient(135deg,#2DD4BF,#818CF8)">TA</div>
+                <div class="lb-name" style="color:var(--mint)">Trần Anh (bạn)</div>
+                <div class="lb-xp">2,840 XP</div>
+              </div>
+              <div class="lb-item">
+                <div class="lb-rank">5</div>
+                <div class="lb-av" style="background:#10B981">BT</div>
+                <div class="lb-name">Bùi Tuấn</div>
+                <div class="lb-xp">2,210 XP</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="streak-card">
+            <div class="card-title-row">
+              <div class="card-title">🔥 Streak tuần</div>
+              <div class="card-link">3 / 7 ngày</div>
+            </div>
+            <div class="streak-days">
+              <div class="streak-day done" title="T2">T2</div>
+              <div class="streak-day done" title="T3">T3</div>
+              <div class="streak-day today" title="T4">T4</div>
+              <div class="streak-day" title="T5">T5</div>
+              <div class="streak-day" title="T6">T6</div>
+              <div class="streak-day" title="T7">T7</div>
+              <div class="streak-day" title="CN">CN</div>
+            </div>
+          </div>
+
+          <div class="activity-feed">
+            <div class="card-title-row">
+              <div class="card-title">⚡ Hoạt động gần đây</div>
+            </div>
+            <div class="feed-list">
+              <div class="feed-item">
+                <div class="feed-av" style="background:#6366F1">NH</div>
+                <div class="feed-text"><strong>Nguyễn Hoa</strong> vừa hoàn thành 50ph Toán <span class="tag mint">+180 XP</span></div>
+                <div class="feed-time">2ph</div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-av" style="background:#EC4899">LM</div>
+                <div class="feed-text"><strong>Lê Minh</strong> đạt streak <strong>7 ngày</strong> 🔥</div>
+                <div class="feed-time">15ph</div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-av" style="background:#F59E0B">PK</div>
+                <div class="feed-text"><strong>Phạm Kim</strong> lên Level 8 ⬆️</div>
+                <div class="feed-time">1h</div>
+              </div>
+              <div class="feed-item">
+                <div class="feed-av" style="background:#10B981">BT</div>
+                <div class="feed-text"><strong>Bùi Tuấn</strong> tạo phòng <strong>Ôn Hóa hữu cơ</strong></div>
+                <div class="feed-time">2h</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ FOCUS SESSION ═══ -->
+    <div class="page" id="page-focus">
+      <div class="focus-bg">
+        <div class="focus-orb a"></div>
+        <div class="focus-orb b"></div>
+        <div class="focus-orb c"></div>
+      </div>
+      <div class="focus-content">
+        <div class="focus-breadcrumb" id="focus-room-name">📚 Nhóm ôn thi UEB</div>
+        <div class="focus-title" id="focus-task-name">Làm bài tập Giải tích chương 3</div>
+
+        <div class="timer-wrap">
+          <svg class="timer-svg" viewBox="0 0 220 220">
+            <circle class="timer-track" cx="110" cy="110" r="100"/>
+            <circle class="timer-prog" id="timer-prog" cx="110" cy="110" r="100"
+              stroke-dasharray="628.3" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-center">
+            <div class="timer-digits" id="timer-display">25:00</div>
+            <div class="timer-phase-label" id="timer-phase">Focus time</div>
+            <div class="timer-pct" id="timer-pct">0% hoàn thành</div>
+          </div>
+        </div>
+
+        <div class="focus-controls">
+          <button class="fc-btn" id="pause-btn" onclick="togglePause()">⏸ Tạm dừng</button>
+          <button class="fc-btn primary" onclick="restartTimer()">↺ Bắt đầu lại</button>
+          <button class="fc-btn danger" onclick="showComplete()">✕ Kết thúc</button>
+        </div>
+
+        <div class="distract-banner" id="distract-banner">
+          ⚠ Bạn rời khỏi màn hình — đồng hồ dừng sau <strong id="distract-cd">10</strong> giây
+        </div>
+
+        <div class="focus-peers">
+          <div class="peer-item">
+            <div class="peer-av" style="background:#6366F1">NH</div>
+            <div class="peer-live"></div>
+            <span>Nguyễn Hoa</span>
+          </div>
+          <div class="peer-item">
+            <div class="peer-av" style="background:#EC4899">LM</div>
+            <div class="peer-live"></div>
+            <span>Lê Minh</span>
+          </div>
+          <div class="peer-item">
+            <div class="peer-av" style="background:#F59E0B">PK</div>
+            <div class="peer-live"></div>
+            <span>+5 người</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LEADERBOARD ═══ -->
+    <div class="page" id="page-leaderboard">
+      <div class="page-header">
+        <div class="page-greeting">Bảng xếp hạng</div>
+        <div class="page-sub">Cạnh tranh lành mạnh, cùng nhau tiến bộ</div>
+      </div>
+
+      <div class="lb-page-header">
+        <div class="lb-tabs">
+          <div class="lb-tab active" onclick="switchLbTab(this,'week')">Tuần này</div>
+          <div class="lb-tab" onclick="switchLbTab(this,'month')">Tháng này</div>
+          <div class="lb-tab" onclick="switchLbTab(this,'all')">Tất cả</div>
+        </div>
+      </div>
+
+      <div class="lb-main-grid">
+        <div>
+          <div class="lb-table">
+            <div class="lb-table-header">
+              <div>#</div><div>Người dùng</div>
+              <div>XP</div><div>Thời gian</div><div>Streak</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank-badge gold">1</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:#6366F1">NH</div>
+                <div><div class="lb-user-name">Nguyễn Hoa</div><div class="lb-user-level">Level 9 · Master</div></div>
+              </div>
+              <div class="lb-cell xp">4,200</div>
+              <div class="lb-cell time">21h 30m</div>
+              <div class="lb-cell streak">🔥 7</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank-badge silver">2</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:#EC4899">LM</div>
+                <div><div class="lb-user-name">Lê Minh</div><div class="lb-user-level">Level 8 · Expert</div></div>
+              </div>
+              <div class="lb-cell xp">3,580</div>
+              <div class="lb-cell time">18h 10m</div>
+              <div class="lb-cell streak">🔥 7</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank-badge bronze">3</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:#F59E0B">PK</div>
+                <div><div class="lb-user-name">Phạm Kim</div><div class="lb-user-level">Level 8 · Expert</div></div>
+              </div>
+              <div class="lb-cell xp">3,120</div>
+              <div class="lb-cell time">15h 45m</div>
+              <div class="lb-cell streak">🔥 5</div>
+            </div>
+            <div class="lb-row me-row">
+              <div class="lb-rank-badge" style="background:var(--mint-glow);color:var(--mint)">4</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:linear-gradient(135deg,#2DD4BF,#818CF8)">TA</div>
+                <div><div class="lb-user-name" style="color:var(--mint)">Trần Anh (bạn)</div><div class="lb-user-level">Level 7 · Scholar</div></div>
+              </div>
+              <div class="lb-cell xp" style="color:var(--mint)">2,840</div>
+              <div class="lb-cell time" style="color:var(--mint)">14h 20m</div>
+              <div class="lb-cell streak">🔥 3</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank-badge">5</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:#10B981">BT</div>
+                <div><div class="lb-user-name">Bùi Tuấn</div><div class="lb-user-level">Level 6 · Learner</div></div>
+              </div>
+              <div class="lb-cell xp">2,210</div>
+              <div class="lb-cell time">11h 05m</div>
+              <div class="lb-cell streak">🔥 2</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank-badge">6</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:#F43F5E">KA</div>
+                <div><div class="lb-user-name">Kim Anh</div><div class="lb-user-level">Level 5 · Student</div></div>
+              </div>
+              <div class="lb-cell xp">1,980</div>
+              <div class="lb-cell time">10h 00m</div>
+              <div class="lb-cell streak">🔥 4</div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank-badge">7</div>
+              <div class="lb-user">
+                <div class="lb-user-av" style="background:#8B5CF6">VD</div>
+                <div><div class="lb-user-name">Võ Đức</div><div class="lb-user-level">Level 5 · Student</div></div>
+              </div>
+              <div class="lb-cell xp">1,650</div>
+              <div class="lb-cell time">8h 20m</div>
+              <div class="lb-cell streak">🔥 1</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="lb-side-card">
+            <div class="card-title">🥇 Top 3 tuần này</div>
+            <div class="podium">
+              <div class="podium-col">
+                <div class="podium-av" style="background:#EC4899">LM</div>
+                <div class="podium-block p2">2</div>
+              </div>
+              <div class="podium-col">
+                <div class="podium-av first" style="background:#6366F1">NH</div>
+                <div class="podium-block p1">👑</div>
+              </div>
+              <div class="podium-col">
+                <div class="podium-av" style="background:#F59E0B">PK</div>
+                <div class="podium-block p3">3</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-side-card">
+            <div class="card-title" style="margin-bottom:10px">📊 Thống kê của bạn</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span style="color:var(--txt2)">Xếp hạng hiện tại</span>
+                <span style="color:var(--mint);font-weight:600">#4 / 24</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span style="color:var(--txt2)">Điểm cần để lên #3</span>
+                <span style="font-weight:500">+280 XP</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px">
+                <span style="color:var(--txt2)">Học thêm để đuổi kịp</span>
+                <span style="color:var(--orange);font-weight:500">~1h 30m</span>
+              </div>
+              <div style="margin-top:4px">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--txt2);margin-bottom:4px">
+                  <span>Tiến độ lên #3</span><span>91%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:91%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-side-card">
+            <div class="card-title" style="margin-bottom:10px">🔥 Streak Ranking</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+                <span style="color:var(--txt2);width:16px">1.</span>
+                <div class="friend-av" style="width:22px;height:22px;background:#6366F1;font-size:9px">NH</div>
+                <span style="flex:1">Nguyễn Hoa</span>
+                <span style="color:var(--orange);font-weight:600">🔥 7</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px">
+                <span style="color:var(--txt2);width:16px">2.</span>
+                <div class="friend-av" style="width:22px;height:22px;background:#EC4899;font-size:9px">LM</div>
+                <span style="flex:1">Lê Minh</span>
+                <span style="color:var(--orange);font-weight:600">🔥 7</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;background:var(--mint-glow);border-radius:4px;padding:3px 4px">
+                <span style="color:var(--mint);width:16px">4.</span>
+                <div class="friend-av" style="width:22px;height:22px;background:linear-gradient(135deg,#2DD4BF,#818CF8);font-size:9px">TA</div>
+                <span style="flex:1;color:var(--mint)">Bạn</span>
+                <span style="color:var(--orange);font-weight:600">🔥 3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PLANNER ═══ -->
+    <div class="page" id="page-planner">
+      <div class="page-header">
+        <div class="page-greeting">Planner</div>
+        <div class="page-sub">Lên kế hoạch học tập cho ngày hôm nay</div>
+      </div>
+
+      <div class="planner-grid">
+        <div class="plan-sidebar">
+          <div class="plan-calendar">
+            <div class="cal-header">
+              <button class="cal-nav">‹</button>
+              <div class="cal-month">Tháng 4, 2026</div>
+              <button class="cal-nav">›</button>
+            </div>
+            <div class="cal-grid" id="cal-grid">
+              <!-- JS fills this -->
+            </div>
+          </div>
+
+          <div class="goals-card">
+            <div class="card-title-row">
+              <div class="card-title">🎯 Mục tiêu hôm nay</div>
+              <div class="card-link" id="goals-progress">2/4 xong</div>
+            </div>
+            <div class="add-goal-input">
+              <input type="text" id="goal-input" placeholder="Thêm mục tiêu..." onkeydown="if(event.key==='Enter')addGoal()"/>
+              <button class="add-goal-btn" onclick="addGoal()">+</button>
+            </div>
+            <div id="goals-list">
+              <div class="goal-item">
+                <div class="goal-cb done" onclick="toggleGoal(this)">✓</div>
+                <div class="goal-text done">Xem lại bài giảng Giải tích</div>
+                <div class="goal-del" onclick="delGoal(this)">×</div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-cb done" onclick="toggleGoal(this)">✓</div>
+                <div class="goal-text done">Flashcard 30 từ vựng IELTS</div>
+                <div class="goal-del" onclick="delGoal(this)">×</div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-cb" onclick="toggleGoal(this)"></div>
+                <div class="goal-text">Bài tập Lý chương 4</div>
+                <div class="goal-del" onclick="delGoal(this)">×</div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-cb" onclick="toggleGoal(this)"></div>
+                <div class="goal-text">Code bài tập linked list</div>
+                <div class="goal-del" onclick="delGoal(this)">×</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plan-main">
+          <div class="plan-timeline">
+            <div class="timeline-header">
+              <div class="timeline-date">Thứ Tư, 22 tháng 4 năm 2026</div>
+              <button class="add-session-btn" onclick="showToast('Tính năng thêm phiên sẽ có sớm!','warning')">+ Thêm phiên</button>
+            </div>
+            <div class="timeline-slots">
+              <div class="time-slot">
+                <div class="time-label">7:00</div>
+                <div class="time-content"></div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">8:00</div>
+                <div class="time-content">
+                  <div class="session-block orange">
+                    <div class="sb-name">📖 Anh văn — IELTS Unit 7</div>
+                    <div class="sb-meta">8:00 – 8:45 · 45 phút · +162 XP</div>
+                  </div>
+                </div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">9:00</div>
+                <div class="time-content"></div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">10:00</div>
+                <div class="time-content">
+                  <div class="session-block">
+                    <div class="sb-name">📐 Giải tích — Chương 3</div>
+                    <div class="sb-meta">10:00 – 10:30 · 30 phút · +108 XP <span style="color:var(--green)">✓ Hoàn thành</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">11:00</div>
+                <div class="time-content"></div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">13:00</div>
+                <div class="time-content">
+                  <div class="session-block purple">
+                    <div class="sb-name">💻 Cấu trúc dữ liệu — Linked List</div>
+                    <div class="sb-meta">13:00 – 13:50 · 50 phút · +180 XP</div>
+                  </div>
+                </div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">14:00</div>
+                <div class="time-content"></div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">19:00</div>
+                <div class="time-content">
+                  <div class="session-block" style="border-left-color:var(--yellow);opacity:.7">
+                    <div class="sb-name">🔭 Lý — Chương 4 · <span style="color:var(--yellow)">⏰ Sắp đến</span></div>
+                    <div class="sb-meta">19:00 – 19:50 · 50 phút</div>
+                  </div>
+                </div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">20:00</div>
+                <div class="time-content"></div>
+              </div>
+              <div class="time-slot">
+                <div class="time-label">21:00</div>
+                <div class="time-content">
+                  <div class="session-block" style="border-left-color:var(--purple);opacity:.7">
+                    <div class="sb-name">📚 Nhóm ôn UEB — Kinh tế học</div>
+                    <div class="sb-meta">21:00 – 22:00 · 60 phút · Phòng nhóm</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ROOMS PAGE ═══ -->
+    <div class="page" id="page-rooms">
+      <div class="page-header">
+        <div class="page-greeting">Phòng học</div>
+        <div class="page-sub">Tham gia hoặc tạo phòng học cùng bạn bè</div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-bottom:20px">
+        <div style="display:flex;gap:6px;background:var(--bg2);border-radius:var(--r8);padding:3px;border:1px solid var(--border)">
+          <div class="lb-tab active">Đang hoạt động</div>
+          <div class="lb-tab">Của tôi</div>
+          <div class="lb-tab">Khám phá</div>
+        </div>
+        <button style="margin-left:auto;padding:8px 16px;border-radius:var(--r8);background:var(--orange);color:#fff;font-size:12px;font-weight:500;border:none;cursor:pointer" onclick="showToast('Tạo phòng thành công!','success')">+ Tạo phòng mới</button>
+      </div>
+
+      <div class="rooms-page-grid">
+        <div class="room-card-full">
+          <div class="rcf-header">
+            <div class="rcf-icon" style="background:rgba(99,102,241,.15)">📚</div>
+            <div>
+              <div class="rcf-name">Nhóm ôn thi UEB</div>
+              <div class="rcf-sub">Kinh tế · Năm 2 UEB</div>
+            </div>
+          </div>
+          <div class="rcf-live"><div class="live-dot"></div><span class="live-text">8 người đang học</span></div>
+          <div class="rcf-avatars">
+            <div class="rcf-av" style="background:#6366F1">NH</div>
+            <div class="rcf-av" style="background:#EC4899">LM</div>
+            <div class="rcf-av" style="background:#F59E0B">PK</div>
+            <div class="rcf-av" style="background:#10B981">BT</div>
+            <div class="rcf-more">+4</div>
+          </div>
+          <button class="rcf-join-btn mint" onclick="navigate('focus')">Tham gia ngay</button>
+        </div>
+        <div class="room-card-full">
+          <div class="rcf-header">
+            <div class="rcf-icon" style="background:rgba(34,197,94,.12)">💻</div>
+            <div>
+              <div class="rcf-name">Cày Lập trình</div>
+              <div class="rcf-sub">CS · Thuật toán & CTDL</div>
+            </div>
+          </div>
+          <div class="rcf-live"><div class="live-dot"></div><span class="live-text">5 người đang học</span></div>
+          <div class="rcf-avatars">
+            <div class="rcf-av" style="background:#F43F5E">KA</div>
+            <div class="rcf-av" style="background:#8B5CF6">VD</div>
+            <div class="rcf-more">+3</div>
+          </div>
+          <button class="rcf-join-btn mint" onclick="navigate('focus')">Tham gia ngay</button>
+        </div>
+        <div class="room-card-full">
+          <div class="rcf-header">
+            <div class="rcf-icon" style="background:rgba(245,158,11,.12)">🧪</div>
+            <div>
+              <div class="rcf-name">Hóa hữu cơ siêu cấp</div>
+              <div class="rcf-sub">Hóa học · Lớp 12</div>
+            </div>
+          </div>
+          <div class="rcf-live"><div class="live-dot"></div><span class="live-text">3 người đang học</span></div>
+          <div class="rcf-avatars">
+            <div class="rcf-av" style="background:#F59E0B">MN</div>
+            <div class="rcf-av" style="background:#3B82F6">DH</div>
+            <div class="rcf-more">+1</div>
+          </div>
+          <button class="rcf-join-btn mint" onclick="navigate('focus')">Tham gia ngay</button>
+        </div>
+        <div class="room-card-full" style="opacity:.6">
+          <div class="rcf-header">
+            <div class="rcf-icon" style="background:rgba(59,130,246,.12)">📖</div>
+            <div>
+              <div class="rcf-name">IELTS Speaking Club</div>
+              <div class="rcf-sub">Tiếng Anh · Luyện nói</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--txt3);margin-bottom:8px">● Không hoạt động</div>
+          <div class="rcf-avatars">
+            <div class="rcf-av" style="background:#6366F1">TH</div>
+            <div class="rcf-more">+7 thành viên</div>
+          </div>
+          <button class="rcf-join-btn mint" onclick="navigate('focus')">Xem phòng</button>
+        </div>
+        <div class="room-card-full" style="opacity:.6">
+          <div class="rcf-header">
+            <div class="rcf-icon" style="background:rgba(239,68,68,.1)">🔢</div>
+            <div>
+              <div class="rcf-name">Toán cao cấp B2</div>
+              <div class="rcf-sub">Toán · Đại học</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:var(--txt3);margin-bottom:8px">● Không hoạt động</div>
+          <div class="rcf-avatars">
+            <div class="rcf-av" style="background:#EC4899">LM</div>
+            <div class="rcf-av" style="background:#10B981">NT</div>
+            <div class="rcf-more">+12</div>
+          </div>
+          <button class="rcf-join-btn mint" onclick="navigate('focus')">Xem phòng</button>
+        </div>
+        <div class="room-card-full" style="border:1px dashed var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:160px" onclick="showToast('Tạo phòng mới!','success')">
+          <div style="font-size:28px">+</div>
+          <div style="font-size:13px;color:var(--txt2)">Tạo phòng mới</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROFILE ═══ -->
+    <div class="page" id="page-profile">
+      <div class="page-header">
+        <div class="page-greeting">Hồ sơ của tôi</div>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-avatar-wrap">
+          <div class="profile-av" style="background:linear-gradient(135deg,#2DD4BF,#818CF8)">TA</div>
+          <div class="profile-basic">
+            <div class="profile-name">Trần Anh</div>
+            <div class="profile-handle">@trananh · Level 7 Scholar</div>
+          </div>
+          <button style="margin-left:auto;padding:7px 16px;border-radius:var(--r-full);background:var(--bg3);border:1px solid var(--border2);color:var(--txt1);font-size:12px;cursor:pointer" onclick="showToast('Chỉnh sửa hồ sơ','warning')">Chỉnh sửa</button>
+        </div>
+        <div class="profile-bio">Sinh viên năm 2 UEB · Đam mê Toán và Lập trình · Mục tiêu: IELTS 7.0 🎯</div>
+        <div class="profile-stats-row">
+          <div class="profile-stat">
+            <div class="ps-val" style="color:var(--mint)">142h</div>
+            <div class="ps-label">Tổng thời gian</div>
+          </div>
+          <div class="profile-stat">
+            <div class="ps-val" style="color:var(--yellow)">12</div>
+            <div class="ps-label">Streak cao nhất</div>
+          </div>
+          <div class="profile-stat">
+            <div class="ps-val" style="color:var(--purple)">2,840</div>
+            <div class="ps-label">XP tuần này</div>
+          </div>
+          <div class="profile-stat">
+            <div class="ps-val" style="color:var(--orange)">8</div>
+            <div class="ps-label">Huy hiệu</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="heatmap-card">
+          <div class="card-title-row">
+            <div class="card-title">📅 Lịch sử học tập (52 tuần)</div>
+            <div class="card-link">142h tổng</div>
+          </div>
+          <div class="heatmap" id="heatmap"></div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;color:var(--txt3)">
+            Ít
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--bg4)"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--mint3);opacity:.4"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--mint3)"></div>
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--mint)"></div>
+            Nhiều
+          </div>
+        </div>
+
+        <div class="badges-card">
+          <div class="card-title-row">
+            <div class="card-title">🎖 Huy hiệu</div>
+            <div class="card-link">8/20 đạt được</div>
+          </div>
+          <div class="badges-grid">
+            <div class="badge-item earned">
+              <div class="badge-emoji">🔥</div>
+              <div class="badge-name">Streak 7 ngày</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">⏱</div>
+              <div class="badge-name">2h liên tục</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">📚</div>
+              <div class="badge-name">Đọc sách 10h</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">🌙</div>
+              <div class="badge-name">Cú đêm</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">👥</div>
+              <div class="badge-name">Nhóm đầu tiên</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">⚡</div>
+              <div class="badge-name">1000 XP</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">🎯</div>
+              <div class="badge-name">Hoàn thành 7/7</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-emoji">🏆</div>
+              <div class="badge-name">Top 3 nhóm</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-emoji">💎</div>
+              <div class="badge-name">Streak 30 ngày</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-emoji">🚀</div>
+              <div class="badge-name">Level 10</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-emoji">🌟</div>
+              <div class="badge-name">Top 1 tháng</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-emoji">🎓</div>
+              <div class="badge-name">100h học</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-title-row">
+            <div class="card-title">⚙ Cài đặt</div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Thông báo nhóm</div>
+              <div class="setting-desc">Báo khi bạn bè bắt đầu học</div>
+            </div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Âm thanh Focus</div>
+              <div class="setting-desc">Lo-fi / White noise</div>
+            </div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Chế độ nghiêm ngặt</div>
+              <div class="setting-desc">Khoá tab khác khi focus</div>
+            </div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Chia sẻ tiến độ</div>
+              <div class="setting-desc">Hiện lên feed của nhóm</div>
+            </div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-label">Nhắc nhở học tập</div>
+              <div class="setting-desc">Thông báo hàng ngày lúc 19:00</div>
+            </div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<script>
+// ─── STATE ───
+let timerSec = 25*60, timerTotal = 25*60, timerRunning = false, timerPaused = false;
+let timerInterval = null, distractInterval = null, distractCount = 10;
+let violations = 0, selectedMode = '25', selectedSubject = '📐 Toán';
+const CIRC = 628.3;
+
+// ─── NAVIGATION ───
+const pages = ['dashboard','focus','leaderboard','planner','rooms','profile'];
+const pageTitles = {
+  dashboard:'Dashboard', focus:'Focus Session',
+  leaderboard:'Bảng xếp hạng', planner:'Planner',
+  rooms:'Phòng học', profile:'Hồ sơ'
+};
+function navigate(page) {
+  pages.forEach(p => {
+    document.getElementById('page-'+p)?.classList.toggle('active', p===page);
+    document.getElementById('nav-'+p)?.classList.toggle('active', p===page);
+  });
+  document.getElementById('topbar-title').textContent = pageTitles[page] || page;
+  if (page === 'focus' && !timerRunning) startTimer();
+  if (page !== 'focus') stopTimer();
+}
+
+// ─── TIMER ───
+function startTimer() {
+  timerSec = timerTotal; timerRunning = true; timerPaused = false;
+  violations = 0;
+  document.getElementById('pause-btn').textContent = '⏸ Tạm dừng';
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (!timerPaused && timerSec > 0) {
+      timerSec--; updateTimerDisplay();
+      if (timerSec === 0) { clearInterval(timerInterval); showComplete(); }
+    }
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInterval); timerRunning = false;
+}
+function togglePause() {
+  timerPaused = !timerPaused;
+  document.getElementById('pause-btn').textContent = timerPaused ? '▶ Tiếp tục' : '⏸ Tạm dừng';
+}
+function restartTimer() {
+  clearInterval(timerInterval); timerSec = timerTotal;
+  violations = 0; timerPaused = false;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (!timerPaused && timerSec > 0) { timerSec--; updateTimerDisplay(); }
+  }, 1000);
+  document.getElementById('pause-btn').textContent = '⏸ Tạm dừng';
+}
+function updateTimerDisplay() {
+  const m = Math.floor(timerSec/60), s = timerSec%60;
+  document.getElementById('timer-display').textContent = m+':'+String(s).padStart(2,'0');
+  const done = timerTotal - timerSec;
+  const pct = Math.round(done/timerTotal*100);
+  document.getElementById('timer-pct').textContent = pct+'% hoàn thành';
+  const offset = CIRC * (1 - done/timerTotal);
+  document.getElementById('timer-prog').style.strokeDashoffset = offset;
+  // Color shift: green → mint → orange near end
+  const prog = document.getElementById('timer-prog');
+  if (pct < 50) prog.style.stroke = 'var(--mint)';
+  else if (pct < 80) prog.style.stroke = '#3B82F6';
+  else prog.style.stroke = 'var(--orange)';
+}
+function showComplete() {
+  const done = timerTotal - timerSec;
+  const m = Math.floor(done/60), s = done%60;
+  const xp = Math.round(done/60*4.5 + (violations===0?25:0));
+  document.getElementById('cs-time').textContent = m+':'+String(s).padStart(2,'0');
+  document.getElementById('cs-violations').textContent = violations;
+  document.getElementById('xp-gained').textContent = '+'+xp+' XP';
+  document.getElementById('complete-overlay').classList.add('show');
+  stopTimer();
+}
+function closeComplete() {
+  document.getElementById('complete-overlay').classList.remove('show');
+  navigate('dashboard');
+  showToast('🎉 Phiên học đã được lưu! +125 XP', 'success');
+}
+
+// ─── DISTRACTION DETECTION ───
+document.addEventListener('visibilitychange', () => {
+  const onFocus = document.getElementById('page-focus')?.classList.contains('active');
+  if (!onFocus) return;
+  if (document.hidden && !timerPaused) {
+    violations++;
+    document.getElementById('distract-banner').classList.add('show');
+    distractCount = 10;
+    document.getElementById('distract-cd').textContent = distractCount;
+    distractInterval = setInterval(() => {
+      distractCount--;
+      document.getElementById('distract-cd').textContent = distractCount;
+      if (distractCount <= 0) {
+        clearInterval(distractInterval);
+        if (timerPaused === false) togglePause();
+        showToast('⏸ Đồng hồ đã dừng vì bạn rời khỏi trang', 'error');
+      }
+    }, 1000);
+  } else {
+    clearInterval(distractInterval);
+    document.getElementById('distract-banner').classList.remove('show');
+  }
+});
+
+// ─── SUBJECT / MODE ───
+function selectSubject(el) {
+  document.querySelectorAll('.subj-chip').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedSubject = el.textContent;
+  document.getElementById('focus-task-name').textContent = 'Học môn '+selectedSubject.replace(/^[^\s]+\s/,'');
+}
+function selectMode(el, mode) {
+  document.querySelectorAll('.mode-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedMode = mode;
+  timerTotal = parseInt(mode)*60; timerSec = timerTotal;
+  updateTimerDisplay();
+}
+
+// ─── TODO ───
+function toggleTodo(item) {
+  const cb = item.querySelector('.todo-check');
+  const txt = item.querySelector('.todo-text');
+  const done = !cb.classList.contains('done');
+  cb.classList.toggle('done', done);
+  cb.textContent = done ? '✓' : '';
+  txt.classList.toggle('done', done);
+}
+
+// ─── GOALS ───
+function toggleGoal(cb) {
+  const item = cb.closest('.goal-item');
+  const txt = item.querySelector('.goal-text');
+  const done = !cb.classList.contains('done');
+  cb.classList.toggle('done', done);
+  cb.textContent = done ? '✓' : '';
+  txt.classList.toggle('done', done);
+  updateGoalsProgress();
+}
+function delGoal(btn) {
+  btn.closest('.goal-item').remove();
+  updateGoalsProgress();
+}
+function addGoal() {
+  const inp = document.getElementById('goal-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  const div = document.createElement('div');
+  div.className = 'goal-item';
+  div.innerHTML = `<div class="goal-cb" onclick="toggleGoal(this)"></div><div class="goal-text">${val}</div><div class="goal-del" onclick="delGoal(this)">×</div>`;
+  document.getElementById('goals-list').appendChild(div);
+  inp.value = '';
+  updateGoalsProgress();
+}
+function updateGoalsProgress() {
+  const items = document.querySelectorAll('#goals-list .goal-item');
+  const done = document.querySelectorAll('#goals-list .goal-cb.done').length;
+  document.getElementById('goals-progress').textContent = done+'/'+items.length+' xong';
+}
+
+// ─── LEADERBOARD TABS ───
+function switchLbTab(el, type) {
+  document.querySelectorAll('.lb-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── CALENDAR ───
+function buildCalendar() {
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  const days = ['T2','T3','T4','T5','T6','T7','CN'];
+  grid.innerHTML = days.map(d => `<div class="cal-day-label">${d}</div>`).join('');
+  // April 2026: starts Wednesday
+  const startPad = 2; // 0=Mon, 2=Wed
+  const total = 30;
+  for (let i=0; i<startPad; i++) grid.innerHTML += `<div class="cal-day other-month">${30-startPad+i+1}</div>`;
+  const studyDays = new Set([1,2,3,5,7,8,10,12,14,15,16,17,19,20,21]);
+  for (let d=1; d<=total; d++) {
+    const isToday = d===22;
+    const hasDot = studyDays.has(d);
+    grid.innerHTML += `<div class="cal-day${isToday?' today':''}${hasDot?' has-event':''}">${d}</div>`;
+  }
+  // pad end
+  const remaining = (startPad + total) % 7;
+  if (remaining) for(let i=1; i<=(7-remaining); i++) grid.innerHTML += `<div class="cal-day other-month">${i}</div>`;
+  // click
+  grid.querySelectorAll('.cal-day:not(.other-month)').forEach(d => {
+    d.onclick = () => {
+      grid.querySelectorAll('.cal-day.selected').forEach(x=>x.classList.remove('selected'));
+      d.classList.add('selected');
+    };
+  });
+}
+
+// ─── HEATMAP ───
+function buildHeatmap() {
+  const hm = document.getElementById('heatmap');
+  if (!hm) return;
+  hm.innerHTML = '';
+  for (let w=0; w<52; w++) {
+    const col = document.createElement('div');
+    col.className = 'heatmap-week';
+    for (let d=0; d<7; d++) {
+      const cell = document.createElement('div');
+      const r = Math.random();
+      let lvl = '';
+      if (r > 0.7) lvl = 'l'+Math.ceil(Math.random()*4);
+      cell.className = 'heatmap-cell'+( lvl ? ' '+lvl : '');
+      const hrs = lvl ? (parseInt(lvl[1])*30) : 0;
+      cell.title = hrs ? `${hrs}ph học` : 'Không học';
+      col.appendChild(cell);
+    }
+    hm.appendChild(col);
+  }
+}
+
+// ─── TOAST ───
+function showToast(msg, type='success') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast '+type;
+  const icons = {success:'✓', warning:'⚠', error:'✕'};
+  t.innerHTML = `<span>${icons[type]||'ℹ'}</span><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.animation='slideIn .3s ease reverse'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+// ─── INIT ───
+document.addEventListener('DOMContentLoaded', () => {
+  buildCalendar();
+  buildHeatmap();
+  updateTimerDisplay();
+});
+</script>
+</body>
+</html>
